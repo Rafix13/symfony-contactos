@@ -21,6 +21,21 @@ final class ContactoController extends AbstractController
         ]);
     }
 
+    #[Route('/contacto/modificar/{id}/{nombre}', name: 'modificar')]
+
+    public function modificar(ManagerRegistry $doctrine, 
+    int $id, 
+    string $nombre): Response
+    {
+        $contacto = $doctrine->getRepository(Contacto::class)->find($id);
+        $contacto->setNombre($nombre);
+        $entityManager = $doctrine->getManager();
+        $entityManager->persist($contacto);
+        $entityManager->flush();
+        // Devolvemos como respuesta el html
+        return $this->redirectToRoute('contacto', ['codigo' => $contacto->getId()]);
+    }
+
     #[Route('/contacto/nuevo/{nombre}/{telefono}/{email}', name: 'nuevo-con-datos')]
     public function nuevo(
         ManagerRegistry $doctrine,
