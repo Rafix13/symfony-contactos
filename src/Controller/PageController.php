@@ -23,7 +23,7 @@ final class PageController extends AbstractController
     #[Route('/', name: 'inicio')]
     public function inicio(): Response
     {
-        return $this->render('inicio.html.twig');
+        return $this->render('index.html.twig');
     }
 
     // Si queremos validar un parámetro, su usa 'requeriments' que es una expresión regular. En este caso, solo permite números de longitud variable
