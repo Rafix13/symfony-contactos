@@ -18,14 +18,20 @@ class ContactoFormType extends AbstractType
         $builder
             ->add('nombre')
             ->add('telefono')
-            ->add('email', EmailType::class, array('label' => 'Correo electrónico'))
-             ->add('provincia', EntityType::class, [
+            ->add('email', EmailType::class, [
+                'label' => 'Correo electrónico'
+            ])
+            ->add('provincia', EntityType::class, [
                 'class' => Provincia::class,
                 'choice_label' => 'nombre',
                 'label' => 'Provincia',
             ])
-            ->add('save', SubmitType::class, array('label' => 'Enviar'))
-        ;
+            ->add('save', SubmitType::class, [
+                'label' => 'Guardar'
+            ])
+            ->add('delete', SubmitType::class, [
+                'label' => 'Borrar'
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

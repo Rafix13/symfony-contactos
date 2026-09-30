@@ -1,8 +1,13 @@
-<ul>
-    <li><strong>{{contacto.nombre}}</strong></li>
-    <li><strong>Teléfono</strong>:{{ contacto.telefono }}</li>
-    <li><strong>Email</strong>:{{ contacto.email }}</li>
-    <li><strong>Provincia</strong>:
-        {{ contacto.provincia.nombre ?? 'Sin provincia' }}</li>
+<a href="{{ path('contacto', {'codigo': contacto.id}) }}" class="contacto">
 
-</ul>
+    <ul>
+        <li><strong>{{ contacto.nombre }}</strong></li>
+        <li><strong>Teléfono:</strong> {{ contacto.telefono }}</li>
+        <li><strong>Email:</strong> {{ contacto.email }}</li>
+        <li>
+            <strong>Provincia:</strong>
+            {{ contacto.provincia.nombre ?? 'Sin provincia' }}
+        </li>
+    </ul>
+
+</a>

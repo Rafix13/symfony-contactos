@@ -5,3 +5,58 @@ body {
 h1 {
     border-bottom: 1px solid black;
 }
+
+.boton-nuevo {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #001b55;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+    margin-bottom: 20px;
+}
+
+.boton-nuevo:hover {
+    color: white;
+    background-color: #2b3c6b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.contacto {
+    display: block;
+    background-color: #f5f7fa;
+    padding: 15px 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #333;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+.contacto:hover {
+    background-color: #e9f1ff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+.contacto ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contacto li {
+    margin: 5px 0;
+}
+
+.contacto li:first-child {
+    font-size: 20px;
+    color: #2563eb;
+    margin-bottom: 10px;
+}

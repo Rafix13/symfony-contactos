@@ -2,26 +2,38 @@
 
 {% block title %}Ficha del contacto{% endblock %}
 
-
 {% block body %}
-{%if contacto%}
+
+{% if contacto %}
+
 <h1>Ficha del contacto</h1>
+
 <ul>
     <li>
-        <strong>{{contacto.nombre}}</strong>
+        <strong>{{ contacto.nombre }}</strong>
     </li>
     <li>
-        <strong>Teléfono:
-        </strong>
-        {{contacto.telefono}}
+        <strong>Teléfono:</strong>
+        {{ contacto.telefono }}
     </li>
     <li>
-        <strong>Correo:
-        </strong>
-        {{contacto.email}}
+        <strong>Correo:</strong>
+        {{ contacto.email }}
+    </li>
+    <li>
+        <strong>Provincia:</strong>
+        {{ contacto.provincia.nombre ?? 'Sin provincia' }}
     </li>
 </ul>
-{%else%}
+
+<a href="{{ path('editar', {'codigo': contacto.id}) }}">
+    Editar contacto
+</a>
+
+{% else %}
+
 <p>No se ha encontrado el contacto</p>
-{%endif%}
+
+{% endif %}
+
 {% endblock %}

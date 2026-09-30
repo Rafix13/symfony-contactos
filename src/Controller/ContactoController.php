@@ -62,78 +62,78 @@ final class ContactoController extends AbstractController
     }
 
     #[Route('/contacto/nuevo', name: 'nuevo')]
-    public function nuevo(ManagerRegistry $doctrine, Request $request)
+    public function nuevo(ManagerRegistry $doctrine, Request $request): Response
     {
+        if (!$this->getUser()) {
+            return $this->redirectToRoute('app_login');
+        }
+
         $contacto = new Contacto();
+
         $formulario = $this->createForm(ContactoFormType::class, $contacto);
         $formulario->handleRequest($request);
 
         if ($formulario->isSubmitted() && $formulario->isValid()) {
-            $contacto = $formulario->getData();
             $entityManager = $doctrine->getManager();
             $entityManager->persist($contacto);
             $entityManager->flush();
-            return $this->redirectToRoute('contacto', ["codigo" => $contacto->getId()]);
+
+            return $this->redirectToRoute('contacto', [
+                'codigo' => $contacto->getId()
+            ]);
         }
-        return $this->render('nuevo.html.twig', array('formulario' => $formulario->createView()));
+
+        return $this->render('nuevo.html.twig', [
+            'formulario' => $formulario->createView()
+        ]);
     }
 
-    #[Route('/contacto/editar/{codigo}', name: 'editar', requirements:["codigo"=>"\d+"])]
-
-    public function editar(ManagerRegistry $doctrine, Request $request, int $codigo) {
+    #[Route('/contacto/editar/{codigo}', name: 'editar', requirements: ["codigo" => "\d+"])]
+    public function editar(
+        ManagerRegistry $doctrine,
+        Request $request,
+        int $codigo
+    ): Response {
 
         $repositorio = $doctrine->getRepository(Contacto::class);
-
-        //En este caso, los datos los obtenemos del repositorio de contactos
-
         $contacto = $repositorio->find($codigo);
 
-        if ($contacto){
-
-            // A partir de $contacto, rellena automáticamente el formulario y el resto es igual que para nuevo
-
-            $formulario = $this->createForm(ContactoFormType::class, $contacto);
-
-
-
-            $formulario->handleRequest($request);
-
-
-
-            if ($formulario->isSubmitted() && $formulario->isValid()) {
-
-                // Guardamos y redirigimos a la ficha
-
-                $contacto = $formulario->getData();
-
-                $entityManager = $doctrine->getManager();
-
-                $entityManager->persist($contacto);
-
-                $entityManager->flush();
-
-                return $this->redirectToRoute('contacto', ["codigo" => $contacto->getId()]);
-
-            }
-
-            // Ponemos los datos del contacto
-
-            return $this->render('editar.html.twig', array(
-
-                'formulario' => $formulario->createView()
-
-            ));
-
-        }else{
-
-            return $this->render('contacto.html.twig', [
-
-                'contacto' => NULL
-
-            ]);
-
+        if (!$this->getUser()) {
+            return $this->redirectToRoute('app_login');
         }
 
+        $formulario = $this->createForm(ContactoFormType::class, $contacto);
+
+        $formulario->handleRequest($request);
+
+        if ($formulario->isSubmitted() && $formulario->isValid()) {
+
+            $entityManager = $doctrine->getManager();
+
+            // Si ha pulsado Borrar
+            if ($formulario->get('delete')->isClicked()) {
+
+                $entityManager->remove($contacto);
+                $entityManager->flush();
+
+                return $this->redirectToRoute('inicio');
+            }
+
+            // Si ha pulsado Guardar
+            if ($formulario->get('save')->isClicked()) {
+
+                $entityManager->persist($contacto);
+                $entityManager->flush();
+
+                return $this->redirectToRoute('contacto', [
+                    'codigo' => $contacto->getId()
+                ]);
+            }
+        }
+
+        return $this->render('editar.html.twig', [
+            'formulario' => $formulario->createView()
+        ]);
     }
 
 }
