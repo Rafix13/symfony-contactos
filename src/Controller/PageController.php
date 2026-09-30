@@ -21,9 +21,15 @@ final class PageController extends AbstractController
     }
     
     #[Route('/', name: 'inicio')]
-    public function inicio(): Response
+    public function inicio(ManagerRegistry $doctrine): Response
     {
-        return $this->render('index.html.twig');
+        $repositorio = $doctrine->getRepository(Contacto::class);
+
+        $contactos = $repositorio->findAll();
+
+        return $this->render('index.html.twig', [
+            'contactos' => $contactos
+        ]);
     }
 
     // Si queremos validar un parámetro, su usa 'requeriments' que es una expresión regular. En este caso, solo permite números de longitud variable
