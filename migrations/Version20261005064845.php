@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20260930080445 extends AbstractMigration
+final class Version20261005064845 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -20,8 +20,8 @@ final class Version20260930080445 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
+        $this->addSql('CREATE TABLE contacto (id INT AUTO_INCREMENT NOT NULL, nombre VARCHAR(255) NOT NULL, telefono VARCHAR(15) NOT NULL, email VARCHAR(255) NOT NULL, provincia_id INT NOT NULL, INDEX IDX_2741493C4E7121AF (provincia_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4');
         $this->addSql('ALTER TABLE contacto ADD CONSTRAINT FK_2741493C4E7121AF FOREIGN KEY (provincia_id) REFERENCES provincia (id)');
-        $this->addSql('CREATE INDEX IDX_2741493C4E7121AF ON contacto (provincia_id)');
         $this->addSql('ALTER TABLE user ADD name VARCHAR(255) NOT NULL');
     }
 
@@ -29,7 +29,7 @@ final class Version20260930080445 extends AbstractMigration
     {
         // this down() migration is auto-generated, please modify it to your needs
         $this->addSql('ALTER TABLE contacto DROP FOREIGN KEY FK_2741493C4E7121AF');
-        $this->addSql('DROP INDEX IDX_2741493C4E7121AF ON contacto');
+        $this->addSql('DROP TABLE contacto');
         $this->addSql('ALTER TABLE user DROP name');
     }
 }
